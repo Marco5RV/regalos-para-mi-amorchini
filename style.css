@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bangers&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+
+:root {
+    /* Un dorado champán muy suave y desaturado */
+    --frame-color: #e6dec3;
+    /* Un bronce suave para la profundidad */
+    --frame-shadow: #c7bba3;
+    /* Un blanco roto muy cálido para el interior */
+    --bg-interior: #fffdf7;
+    --b-radius: 35px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    height: 100vh;
+    width: 100vw;
+    background-color: var(--bg-interior);
+    font-family: 'Poppins', cursive;
+    overflow: hidden; 
+    /* Quitamos el borde del body */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- EL NUEVO MARCO INDESTRUCTIBLE --- */
+.frame-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 50; /* Muy alto, encima del 3D */
+    pointer-events: none; /* IMPORTANTE: Deja pasar los clicks al juego */
+    
+    border: 25px solid var(--frame-color);
+    /*border-radius: var(--b-radius);*/
+    
+    /* Sombra interna para dar volumen al marco */
+    box-shadow: 
+        inset 0 0 40px rgba(0,0,0,0.2), 
+        0 0 0 8px var(--frame-shadow);
+}
+
+/* --- CRISTAL --- */
+.pixel-glass-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    /* Ajustamos el radio para que encaje dentro del marco */
+    border-radius: var(--b-radius); 
+    z-index: 40; /* Debajo del marco, encima del 3D */
+    pointer-events: none;
+    background: 
+        linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.4) 40%, rgba(255,255,255,0.4) 45%, transparent 45%, transparent 100%),
+        linear-gradient(0deg, rgba(0,0,0,0.05) 50%, transparent 50%),
+        linear-gradient(90deg, rgba(0,0,0,0.05) 50%, transparent 50%);
+    background-size: 100% 100%, 4px 4px, 4px 4px;
+}
+
+/* --- HEADER --- */
+header {
+    position: absolute;
+    top: 40px; /* Un poco más abajo para librar el marco */
+    z-index: 60; /* Encima del marco */
+    background: var(--frame-color);
+    padding: 10px 20px;
+    border: 4px solid var(--frame-shadow);
+    border-radius: 10px;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+}
+header h1 { font-size: 1rem; color: #2c3e50; }
+
+/* --- ESCENA --- */
+#scene {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+}
+
+/* --- MODAL (Estándar) --- */
+#flash-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 999; pointer-events: none; opacity: 0; transition: opacity 0.5s; }
+#gift-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 900; display: flex; justify-content: center; align-items: center; padding: 20px; backdrop-filter: blur(5px); }
+.hidden { display: none !important; }
+.modal-content { text-align: center; max-width: 90%; color: white; }
+.img-wrapper { border: 8px solid #fff; background: #000; margin: 20px 0; display: inline-block; }
+#modal-img { max-width: 100%; max-height: 50vh; display: block; animation: spinRegalo 15s infinite linear; }
+button { background: #e74c3c; border: 4px solid #fff; color: white; font-family: 'Poppins', cursive; padding: 15px; cursor: pointer; border-radius: 10px; box-shadow: 0 5px 0 #c0392b; }
+@keyframes spinRegalo { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(360deg); } }
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+    .frame-overlay { border-width: 15px; border-radius: 20px; }
+    .pixel-glass-overlay { border-radius: 20px; }
+}
