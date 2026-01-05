@@ -34,7 +34,7 @@ body {
     z-index: 50; /* Muy alto, encima del 3D */
     pointer-events: none; /* IMPORTANTE: Deja pasar los clicks al juego */
     
-    border: 25px solid var(--frame-color);
+    border: 15px solid var(--frame-color);
     /*border-radius: var(--b-radius);*/
     
     /* Sombra interna para dar volumen al marco */
